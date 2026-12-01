@@ -11,7 +11,7 @@
 ### Что нужно заранее
 
 1. Сервер Linux (Ubuntu 22.04+ / Debian 12+) с **Docker** и **docker compose**.
-2. Домен **засор.рус** (в DNS: punycode `xn--80anwid.xn--p1acf`) → **A-запись** на IP сервера.
+2. Домен **chistcanal43.duckdns.org** (DuckDNS) → **A-запись** на **152.114.192.201**.
 3. Порты **80** (и **443** для HTTPS) открыты в файрволе.
 
 ### Первая установка
@@ -31,10 +31,10 @@ HTTP_PORT=80 docker compose up -d --build
 
 Проверка:
 
-- `http://ВАШ_IP/ustranit-zasor/` — главная
-- `http://ВАШ_IP/prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/` — гидропромывка
+- `http://152.114.192.201/ustranit-zasor/` — главная
+- `http://152.114.192.201/prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/` — гидропромывка
 
-После привязки домена откройте те же URL с **https://засор.рус/...**
+После привязки DuckDNS: **https://chistcanal43.duckdns.org/...**
 
 **Важно:** в nginx document root должен быть **корень репозитория** (папки `ustranit-zasor/`, `site/`, `index.html` в корне). Не выкладывайте только подпапку `ustranit-zasor`.
 
@@ -44,7 +44,7 @@ HTTP_PORT=80 docker compose up -d --build
 
 ```bash
 sudo apt install -y certbot python3-certbot-nginx
-sudo certbot --nginx -d xn--80anwid.xn--p1acf -d засор.рус
+sudo certbot --nginx -d chistcanal43.duckdns.org
 ```
 
 Если сайт только в Docker на порту 80, типичная схема: **хостовой nginx** проксирует на `127.0.0.1:8080`, certbot настраивает SSL на хосте. Подробности и альтернативы — в [deploy/README.md](deploy/README.md).

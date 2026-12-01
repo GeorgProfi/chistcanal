@@ -66,8 +66,7 @@ sudo certbot --nginx -d chistcanal43.duckdns.org
 
 ## SEO
 
-- `robots.txt` и `sitemap.xml` в корне репозитория
-- При выкладке на DuckDNS имеет смысл обновить canonical в HTML и URL в `sitemap.xml` на `https://chistcanal43.duckdns.org/...`
+- `robots.txt`, `sitemap.xml` и canonical в HTML указывают на `https://chistcanal43.duckdns.org/...`
 
 ## Локальная проверка перед выкладкой
 
