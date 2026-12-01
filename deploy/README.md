@@ -2,15 +2,18 @@
 
 Статический сайт: достаточно nginx (или Docker с nginx). Backend не нужен.
 
+**Текущий сервер:** `152.114.192.201`  
+**Домен:** `chistcanal43.duckdns.org` (DuckDNS → A-запись на этот IP)
+
 ## Требования
 
 - Linux VPS (Ubuntu 22.04+ / Debian 12+) или любой хост с Docker
-- Домен **засор.рус** (punycode `xn--80anwid.xn--p1acf`) → A-запись на IP сервера
+- Домен **chistcanal43.duckdns.org** указывает на **152.114.192.201**
 - Открытые порты **80** и **443** (для HTTPS)
 
 ## Вариант 1 — Docker (рекомендуется)
 
-На сервере:
+На сервере (`152.114.192.201`):
 
 ```bash
 sudo apt update && sudo apt install -y git docker.io docker-compose-v2
@@ -22,7 +25,9 @@ cd /opt/chistcanal
 docker compose up -d --build
 ```
 
-Проверка: `http://IP:8080/ustranit-zasor/` (порт задаётся через `HTTP_PORT` в `.env` или в `docker-compose.yml`).
+Проверка по IP: `http://152.114.192.201:8080/ustranit-zasor/` (порт задаётся через `HTTP_PORT` в `.env` или в `docker-compose.yml`).
+
+По домену (после DuckDNS и порта 80): `http://chistcanal43.duckdns.org/ustranit-zasor/`
 
 Чтобы слушать порт 80 напрямую:
 
@@ -40,8 +45,8 @@ chmod +x deploy/pull-and-restart.sh
 ### HTTPS с Certbot (хостовой nginx + прокси на контейнер)
 
 1. Поднимите контейнер на `127.0.0.1:8080`.
-2. Установите nginx и certbot на хосте, проксируйте `proxy_pass http://127.0.0.1:8080;`.
-3. `sudo certbot --nginx -d xn--80anwid.xn--p1acf -d засор.рус`
+2. Установите nginx и certbot на хосте, проксируйте `proxy_pass http://127.0.0.1:8080;`, `server_name chistcanal43.duckdns.org;`.
+3. `sudo certbot --nginx -d chistcanal43.duckdns.org`
 
 Либо смонтируйте сертификаты в контейнер и раскомментируйте блок SSL в `deploy/nginx.conf`.
 
@@ -52,7 +57,7 @@ git clone https://github.com/GeorgProfi/chistcanal.git /var/www/chistcanal
 sudo cp deploy/nginx-host.conf.example /etc/nginx/sites-available/chistcanal
 sudo ln -s /etc/nginx/sites-available/chistcanal /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d xn--80anwid.xn--p1acf
+sudo certbot --nginx -d chistcanal43.duckdns.org
 ```
 
 ## Структура URL
@@ -62,7 +67,7 @@ sudo certbot --nginx -d xn--80anwid.xn--p1acf
 ## SEO
 
 - `robots.txt` и `sitemap.xml` в корне репозитория
-- Canonical URL в HTML уже указывают на `https://xn--80anwid.xn--p1acf/...`
+- При выкладке на DuckDNS имеет смысл обновить canonical в HTML и URL в `sitemap.xml` на `https://chistcanal43.duckdns.org/...`
 
 ## Локальная проверка перед выкладкой
 
