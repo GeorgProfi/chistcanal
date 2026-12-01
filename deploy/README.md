@@ -42,13 +42,56 @@ chmod +x deploy/pull-and-restart.sh
 ./deploy/pull-and-restart.sh
 ```
 
-### HTTPS с Certbot (хостовой nginx + прокси на контейнер)
+### HTTPS (Let's Encrypt) — рекомендуется
 
-1. Поднимите контейнер на `127.0.0.1:8080`.
-2. Установите nginx и certbot на хосте, проксируйте `proxy_pass http://127.0.0.1:8080;`, `server_name chistcanal43.duckdns.org;`.
-3. `sudo certbot --nginx -d chistcanal43.duckdns.org`
+Перед выпуском сертификата:
 
-Либо смонтируйте сертификаты в контейнер и раскомментируйте блок SSL в `deploy/nginx.conf`.
+1. DuckDNS: **chistcanal43** → **152.114.192.201**
+2. Открыты порты **80** и **443**: `sudo ufw allow 80,443/tcp` (если ufw включён)
+3. По домену без `:8080` открывается сайт: `curl -sI http://chistcanal43.duckdns.org/ustranit-zasor/ | head -1` → **200** или **301**
+
+#### Вариант A — Certbot на хосте + nginx-прокси (проще всего)
+
+Контейнер не занимает публичные 80/443 — их использует nginx на VPS.
+
+```bash
+cd ~/chistcanal
+cat > .env <<'EOF'
+HTTP_BIND=127.0.0.1
+HTTP_PORT=8080
+EOF
+docker compose up -d --build
+
+sudo apt install -y nginx certbot python3-certbot-nginx
+sudo cp deploy/nginx-host-proxy.conf.example /etc/nginx/sites-available/chistcanal
+sudo ln -sf /etc/nginx/sites-available/chistcanal /etc/nginx/sites-enabled/
+sudo rm -f /etc/nginx/sites-enabled/default
+sudo nginx -t && sudo systemctl reload nginx
+
+# Проверка HTTP по домену
+curl -sI http://chistcanal43.duckdns.org/ustranit-zasor/ | head -3
+
+sudo certbot --nginx -d chistcanal43.duckdns.org
+```
+
+Certbot спросит e-mail, согласие с ToS и (опционально) рассылку. После этого в конфиге появится **HTTPS** и редирект с HTTP.
+
+Проверка: `https://chistcanal43.duckdns.org/ustranit-zasor/`
+
+Продление (обычно уже в таймере systemd): `sudo certbot renew --dry-run`
+
+#### Вариант B — SSL внутри Docker
+
+Если **не** ставите nginx на хосте:
+
+1. `HTTP_BIND=0.0.0.0` и `HTTP_PORT=80` в `.env`, перезапустите compose.
+2. Освободите порт 80: `docker compose stop`
+3. `sudo apt install -y certbot`
+4. `sudo certbot certonly --standalone -d chistcanal43.duckdns.org`
+5. В `docker-compose.yml` раскомментируйте проброс **443**, добавьте volume:
+   `- /etc/letsencrypt:/etc/letsencrypt:ro`
+6. В `deploy/nginx.conf` раскомментируйте блок `listen 443 ssl` и пути к сертификатам, пересоберите: `docker compose up -d --build`
+7. Продление: остановить контейнер, `certbot renew`, снова поднять (или настроить hook).
 
 ## Вариант 2 — только nginx (без Docker)
 
