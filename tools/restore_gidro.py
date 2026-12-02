@@ -118,8 +118,6 @@ def main() -> None:
     html = replace_header(html, NAV_GIDRO)
     GIDRO.write_text(html, encoding="utf-8")
     subprocess.run([sys.executable, str(ROOT / "tools" / "update_header.py")], check=True)
-    subprocess.run([sys.executable, str(ROOT / "tools" / "sync_home_page.py")], check=True)
-
     print("gidro restored")
 
 

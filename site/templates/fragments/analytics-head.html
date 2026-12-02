@@ -1,0 +1,52 @@
+<script>
+(function () {
+    if (/^(localhost|127\.0\.0\.1)$/i.test(location.hostname)) {
+        return;
+    }
+    var _mtm = window._mtm = window._mtm || [];
+    _mtm.push({'mtm.startTime': Date.now(), 'event': 'mtm.Start'});
+    (function () {
+        var d = document, g = d.createElement('script'), s = d.getElementsByTagName('script')[0];
+        g.async = true;
+        g.src = 'https://stat1.clickfraud.ru/js/container_vmlPBbS2.js';
+        s.parentNode.insertBefore(g, s);
+    })();
+    (function (m, e, t, r, i, k, a) {
+        m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
+        m[i].l = 1 * new Date();
+        for (var j = 0; j < document.scripts.length; j++) {
+            if (document.scripts[j].src === r) return;
+        }
+        k = e.createElement(t);
+        a = e.getElementsByTagName(t)[0];
+        k.async = 1;
+        k.src = r;
+        a.parentNode.insertBefore(k, a);
+    })(window, document, 'script', 'https://mc.yandex.ru/metrika/tag.js', 'ym');
+    ym(83326219, 'init', {
+        webvisor: true,
+        clickmap: true,
+        referrer: document.referrer,
+        url: location.href,
+        accurateTrackBounce: true,
+        trackLinks: true,
+        triggerEvent: true
+    });
+    (function (w, d, n, c) {
+        w.CalltouchDataObject = n;
+        w[n] = function () { w[n]['callbacks'].push(arguments); };
+        if (!w[n]['callbacks']) { w[n]['callbacks'] = []; }
+        w[n]['loaded'] = false;
+        if (typeof c !== 'object') { c = [c]; }
+        w[n]['counters'] = c;
+        for (var i = 0; i < c.length; i += 1) { p(c[i]); }
+        function p(cId) {
+            var a = d.getElementsByTagName('script')[0], s = d.createElement('script'), i = function () { a.parentNode.insertBefore(s, a); },
+                m = typeof Array.prototype.find === 'function', n = m ? 'init-min.js' : 'init.js';
+            s.async = true;
+            s.src = 'https://mod.calltouch.ru/' + n + '?id=' + cId;
+            if (w.opera == '[object Opera]') { d.addEventListener('DOMContentLoaded', i, false); } else { i(); }
+        }
+    })(window, document, 'ct', 'e3i0wxv3');
+})();
+</script>

@@ -14,7 +14,6 @@ PRICE_NOTE = (
 
 PAGES = [
     ROOT / "index.html",
-    ROOT / "ustranit-zasor/index.html",
     ROOT / "prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/index.html",
 ]
 

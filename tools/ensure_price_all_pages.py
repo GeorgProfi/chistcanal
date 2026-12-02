@@ -11,7 +11,6 @@ BLOCK = f"<!-- zr-price-board -->\n{SNIPPET}\n<!-- /zr-price-board -->"
 
 PAGES = [
     ROOT / "index.html",
-    ROOT / "ustranit-zasor/index.html",
     ROOT / "prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/index.html",
 ]
 

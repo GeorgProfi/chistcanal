@@ -14,7 +14,6 @@ BUTTON_RE = re.compile(
 
 PAGES = [
     ROOT / "index.html",
-    ROOT / "ustranit-zasor/index.html",
     ROOT / "prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/index.html",
 ]
 for p in PAGES:

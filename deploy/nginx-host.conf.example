@@ -1,10 +1,5 @@
 # Пример для установки без Docker: скопируйте сайт в /var/www/chistcanal
 # и подключите этот файл в sites-enabled.
-#
-#   sudo cp -r /path/to/chistcanal /var/www/chistcanal
-#   sudo ln -s /var/www/chistcanal/deploy/nginx-host.conf.example /etc/nginx/sites-enabled/chistcanal
-#   sudo sed -i 's|/usr/share/nginx/html|/var/www/chistcanal|g' /etc/nginx/sites-enabled/chistcanal
-#   sudo nginx -t && sudo systemctl reload nginx
 
 server {
     listen 80;
@@ -14,6 +9,7 @@ server {
     root /var/www/chistcanal;
     index index.html;
     charset utf-8;
+    absolute_redirect off;
 
     add_header X-Content-Type-Options "nosniff" always;
     add_header X-Frame-Options "SAMEORIGIN" always;
@@ -34,8 +30,16 @@ server {
         try_files $uri =404;
     }
 
+    location = / {
+        try_files /index.html =404;
+    }
+
     location = /ustranit-zasor {
-        return 301 /ustranit-zasor/;
+        return 301 /;
+    }
+
+    location ^~ /ustranit-zasor/ {
+        return 301 /;
     }
 
     location / {
