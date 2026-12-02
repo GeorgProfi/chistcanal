@@ -9,23 +9,23 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 GIDRO = ROOT / "prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/index.html"
-USTRANIT = ROOT / "ustranit-zasor/index.html"
+USTRANIT = ROOT / "index.html"
 PREFIX = "../../site/"
 
 NAV_USTRANIT = """            <nav class="zr-nav" id="zr-menu" aria-label="Основная навигация">
-                <a href="/ustranit-zasor/">Устранение засоров</a>
+                <a href="/">Устранение засоров</a>
                 <a href="/prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/">Гидропромывка</a>
 </nav>"""
 
 NAV_GIDRO = """            <nav class="zr-nav" id="zr-menu" aria-label="Основная навигация">
-                <a href="/ustranit-zasor/">Устранение засоров</a>
+                <a href="/">Устранение засоров</a>
                 <a href="/prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/" aria-current="page">Гидропромывка</a>
 </nav>"""
 
 FOOTER_SERVICES = """                <h2>Услуги</h2>
-                <a href="/ustranit-zasor/">Устранение засоров</a>
+                <a href="/">Устранение засоров</a>
                 <a href="/prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/">Гидродинамическая прочистка</a>
-                <a href="/ustranit-zasor/teleinspekcziya/">Телеинспекция</a>"""
+                <a href="/teleinspekcziya/">Телеинспекция</a>"""
 
 REPLACEMENTS = [
     ("Москва и Московская область", "Киров"),
@@ -61,7 +61,7 @@ def fix_breadcrumbs(html: str) -> str:
         r'<nav class="zr-breadcrumbs"[\s\S]*?</nav>',
         """<nav class="zr-breadcrumbs" aria-label="Хлебные крошки">
         <div class="zr-container">
-            <a href="/ustranit-zasor/">Главная</a>
+            <a href="/">Главная</a>
             <span aria-hidden="true">/</span>
             <span aria-current="page">Гидродинамическая прочистка</span>
         </div>
@@ -78,11 +78,11 @@ def fix_footer(html: str) -> str:
         html,
         count=1,
     )
-    html = html.replace('href="/price/"', 'href="/ustranit-zasor/#zr-price"')
-    html = html.replace('href="/price.pdf"', 'href="/ustranit-zasor/#zr-price"')
+    html = html.replace('href="/price/"', 'href="/#zr-price"')
+    html = html.replace('href="/price.pdf"', 'href="/#zr-price"')
     html = re.sub(
         r'<a class="zr-brand zr-brand--footer" href="[^"]*"',
-        '<a class="zr-brand zr-brand--footer" href="/ustranit-zasor/"',
+        '<a class="zr-brand zr-brand--footer" href="/"',
         html,
         count=1,
     )
@@ -118,6 +118,7 @@ def main() -> None:
     html = replace_header(html, NAV_GIDRO)
     GIDRO.write_text(html, encoding="utf-8")
     subprocess.run([sys.executable, str(ROOT / "tools" / "update_header.py")], check=True)
+    subprocess.run([sys.executable, str(ROOT / "tools" / "sync_home_page.py")], check=True)
 
     print("gidro restored")
 

@@ -31,10 +31,10 @@ HTTP_PORT=80 docker compose up -d --build
 
 Проверка:
 
-- `http://ВАШ_IP/ustranit-zasor/` — главная
+- `http://ВАШ_IP/` — главная (посадочная)
 - `http://ВАШ_IP/prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/` — гидропромывка
 
-После привязки домена откройте те же URL с **https://засор.рус/...**
+После привязки домена: **https://засор.рус/** и остальные пути.
 
 **Важно:** в nginx document root должен быть **корень репозитория** (папки `ustranit-zasor/`, `site/`, `index.html` в корне). Не выкладывайте только подпапку `ustranit-zasor`.
 
@@ -85,9 +85,8 @@ cd c:\Users\Georg\PycharmProjects\zasor
 python -m http.server 8080
 ```
 
-- http://localhost:8080/ustranit-zasor/ — устранение засоров
+- http://localhost:8080/ — главная
 - http://localhost:8080/prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/ — гидропромывка
-- http://localhost:8080/ — редирект на главную
 
 Локально через Docker (если установлен Docker Desktop):
 
@@ -96,7 +95,7 @@ cd c:\Users\Georg\PycharmProjects\zasor
 docker compose up --build
 ```
 
-Сайт: http://localhost:8080/ustranit-zasor/
+Сайт: http://localhost:8080/
 
 ---
 
@@ -104,8 +103,8 @@ docker compose up --build
 
 | Путь | Описание |
 |------|----------|
-| `index.html` | Редирект на `/ustranit-zasor/` |
-| `ustranit-zasor/index.html` | Главная, прайс `#zr-price` |
+| `index.html` | Посадочная (главная), прайс `#zr-price` |
+| `ustranit-zasor/index.html` | Зеркало главной для старых URL |
 | `prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/` | Страница гидропромывки |
 | `site/templates/assets/` | CSS, JS, изображения |
 | `site/templates/fragments/` | Фрагменты (прайс, мессенджеры в шапке) |
@@ -116,8 +115,9 @@ docker compose up --build
 ### Правки контента
 
 1. Меняйте страницы или фрагменты в `site/templates/fragments/`.
-2. Для синхронизации прайса на обе страницы: `python tools/sync_price_board.py`.
-3. Закоммитьте и запушьте в GitHub, на сервере — `git pull` и пересборка контейнера.
+2. Для синхронизации прайса: `python tools/sync_price_board.py`.
+3. После правок главной: `python tools/sync_home_page.py` (обновит `/ustranit-zasor/`).
+4. Закоммитьте и запушьте в GitHub, на сервере — `git pull` и пересборка контейнера.
 
 ---
 

@@ -10,6 +10,7 @@ SNIPPET = (ROOT / "site/templates/fragments/price-board.html").read_text(encodin
 BLOCK = f"<!-- zr-price-board -->\n{SNIPPET}\n<!-- /zr-price-board -->"
 
 PAGES = [
+    ROOT / "index.html",
     ROOT / "ustranit-zasor/index.html",
     ROOT / "prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/index.html",
 ]

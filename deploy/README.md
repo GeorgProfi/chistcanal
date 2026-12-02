@@ -22,7 +22,7 @@ cd /opt/chistcanal
 docker compose up -d --build
 ```
 
-Проверка: `http://IP:8080/ustranit-zasor/` (порт задаётся через `HTTP_PORT` в `.env` или в `docker-compose.yml`).
+Проверка: `http://IP:8080/` (порт задаётся через `HTTP_PORT` в `.env` или в `docker-compose.yml`).
 
 Чтобы слушать порт 80 напрямую:
 
@@ -57,7 +57,7 @@ sudo certbot --nginx -d xn--80anwid.xn--p1acf
 
 ## Структура URL
 
-Корень редиректит на `/ustranit-zasor/`. Внутренние ссылки абсолютные от `/` — document root должен быть **корень репозитория**, не подпапка `ustranit-zasor`.
+Главная — `index.html` в корне (`/`). Путь `/ustranit-zasor/` оставлен для старых ссылок (то же содержимое). Document root — **корень репозитория**.
 
 ## SEO
 
