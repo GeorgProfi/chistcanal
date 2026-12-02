@@ -9,7 +9,7 @@
 server {
     listen 80;
     listen [::]:80;
-    server_name засор.рус xn--80anwid.xn--p1acf www.засор.рус www.xn--80anwid.xn--p1acf;
+    server_name chistcanal43.duckdns.org;
 
     root /var/www/chistcanal;
     index index.html;
@@ -32,6 +32,10 @@ server {
         expires 30d;
         add_header Cache-Control "public, immutable";
         try_files $uri =404;
+    }
+
+    location = /ustranit-zasor {
+        return 301 /ustranit-zasor/;
     }
 
     location / {

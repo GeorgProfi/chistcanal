@@ -1,0 +1,28 @@
+# Хостовой nginx: прокси на Docker (127.0.0.1:8080) + Certbot.
+# Контейнер должен слушать только localhost:
+#   в .env: HTTP_BIND=127.0.0.1  HTTP_PORT=8080
+#
+# Установка:
+#   sudo apt install -y nginx certbot python3-certbot-nginx
+#   sudo cp deploy/nginx-host-proxy.conf.example /etc/nginx/sites-available/chistcanal
+#   sudo ln -sf /etc/nginx/sites-available/chistcanal /etc/nginx/sites-enabled/
+#   sudo rm -f /etc/nginx/sites-enabled/default
+#   sudo nginx -t && sudo systemctl reload nginx
+#   sudo certbot --nginx -d chistcanal43.duckdns.org
+#
+# Certbot сам добавит listen 443 ssl и пути к сертификатам.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name chistcanal43.duckdns.org;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+    }
+}

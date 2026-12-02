@@ -4,5 +4,6 @@ __pycache__/
 .vscode/
 .env
 .env.*
+!deploy/.env.example
 *.pem
 *.key

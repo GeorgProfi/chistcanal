@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://xn--80anwid.xn--p1acf/sitemap.xml
+Sitemap: https://chistcanal43.duckdns.org/sitemap.xml

@@ -4,5 +4,7 @@ services:
     image: chistcanal:local
     container_name: chistcanal
     ports:
-      - "${HTTP_PORT:-8080}:80"
+      - "${HTTP_BIND:-0.0.0.0}:${HTTP_PORT:-8080}:80"
+      # После certbot в контейнере (см. deploy/README.md «SSL внутри Docker»):
+      # - "${HTTPS_BIND:-0.0.0.0}:${HTTPS_PORT:-443}:443"
     restart: unless-stopped
