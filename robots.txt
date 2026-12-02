@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chistcanal43.duckdns.org/sitemap.xml
+Sitemap: https://zasor43.ru/sitemap.xml

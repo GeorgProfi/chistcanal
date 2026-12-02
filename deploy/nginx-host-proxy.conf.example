@@ -8,14 +8,14 @@
 #   sudo ln -sf /etc/nginx/sites-available/chistcanal /etc/nginx/sites-enabled/
 #   sudo rm -f /etc/nginx/sites-enabled/default
 #   sudo nginx -t && sudo systemctl reload nginx
-#   sudo certbot --nginx -d chistcanal43.duckdns.org
+#   sudo certbot --nginx -d zasor43.ru
 #
 # Certbot сам добавит listen 443 ssl и пути к сертификатам.
 
 server {
     listen 80;
     listen [::]:80;
-    server_name chistcanal43.duckdns.org;
+    server_name zasor43.ru;
 
     location / {
         proxy_pass http://127.0.0.1:8080;

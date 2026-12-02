@@ -4,7 +4,7 @@
 server {
     listen 80;
     listen [::]:80;
-    server_name chistcanal43.duckdns.org;
+    server_name zasor43.ru www.zasor43.ru;
 
     root /var/www/chistcanal;
     index index.html;

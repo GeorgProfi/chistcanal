@@ -3,12 +3,12 @@
 Статический сайт: достаточно nginx (или Docker с nginx). Backend не нужен.
 
 **Текущий сервер:** `152.114.192.201`  
-**Домен:** `chistcanal43.duckdns.org` (DuckDNS → A-запись на этот IP)
+**Домен:** `zasor43.ru` (A-запись на IP сервера)
 
 ## Требования
 
 - Linux VPS (Ubuntu 22.04+ / Debian 12+) или любой хост с Docker
-- Домен **chistcanal43.duckdns.org** указывает на **152.114.192.201**
+- Домен **zasor43.ru** указывает на **152.114.192.201**
 - Открытые порты **80** и **443** (для HTTPS)
 
 ## Вариант 1 — Docker (рекомендуется)
@@ -27,7 +27,7 @@ docker compose up -d --build
 
 Проверка: `http://IP:8080/` (порт через `HTTP_PORT` в `.env` или `docker-compose.yml`).
 
-По домену: `https://chistcanal43.duckdns.org/`
+По домену: `https://zasor43.ru/`
 
 Чтобы слушать порт 80 напрямую:
 
@@ -46,9 +46,9 @@ chmod +x deploy/pull-and-restart.sh
 
 Перед выпуском сертификата:
 
-1. DuckDNS: **chistcanal43** → **152.114.192.201**
+1. DNS: **zasor43.ru** → A-запись на IP сервера (например **152.114.192.201**)
 2. Открыты порты **80** и **443**: `sudo ufw allow 80,443/tcp` (если ufw включён)
-3. По домену без `:8080` открывается сайт: `curl -sI http://chistcanal43.duckdns.org/ | head -1` → **200** или **301**
+3. По домену без `:8080` открывается сайт: `curl -sI http://zasor43.ru/ | head -1` → **200** или **301**
 
 #### Вариант A — Certbot на хосте + nginx-прокси (проще всего)
 
@@ -69,14 +69,14 @@ sudo rm -f /etc/nginx/sites-enabled/default
 sudo nginx -t && sudo systemctl reload nginx
 
 # Проверка HTTP по домену
-curl -sI http://chistcanal43.duckdns.org/ | head -3
+curl -sI http://zasor43.ru/ | head -3
 
-sudo certbot --nginx -d chistcanal43.duckdns.org
+sudo certbot --nginx -d zasor43.ru
 ```
 
 Certbot спросит e-mail, согласие с ToS и (опционально) рассылку. После этого в конфиге появится **HTTPS** и редирект с HTTP.
 
-Проверка: `https://chistcanal43.duckdns.org/`
+Проверка: `https://zasor43.ru/`
 
 Продление (обычно уже в таймере systemd): `sudo certbot renew --dry-run`
 
@@ -87,7 +87,7 @@ Certbot спросит e-mail, согласие с ToS и (опциональн�
 1. `HTTP_BIND=0.0.0.0` и `HTTP_PORT=80` в `.env`, перезапустите compose.
 2. Освободите порт 80: `docker compose stop`
 3. `sudo apt install -y certbot`
-4. `sudo certbot certonly --standalone -d chistcanal43.duckdns.org`
+4. `sudo certbot certonly --standalone -d zasor43.ru`
 5. В `docker-compose.yml` раскомментируйте проброс **443**, добавьте volume:
    `- /etc/letsencrypt:/etc/letsencrypt:ro`
 6. В `deploy/nginx.conf` раскомментируйте блок `listen 443 ssl` и пути к сертификатам, пересоберите: `docker compose up -d --build`
@@ -100,7 +100,7 @@ git clone https://github.com/GeorgProfi/chistcanal.git /var/www/chistcanal
 sudo cp deploy/nginx-host.conf.example /etc/nginx/sites-available/chistcanal
 sudo ln -s /etc/nginx/sites-available/chistcanal /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d chistcanal43.duckdns.org
+sudo certbot --nginx -d zasor43.ru
 ```
 
 ## Структура URL
@@ -109,7 +109,7 @@ sudo certbot --nginx -d chistcanal43.duckdns.org
 
 ## SEO
 
-- `robots.txt`, `sitemap.xml` и canonical в HTML указывают на `https://chistcanal43.duckdns.org/...`
+- `robots.txt`, `sitemap.xml` и canonical в HTML указывают на `https://zasor43.ru/...`
 
 ## Локальная проверка перед выкладкой
 

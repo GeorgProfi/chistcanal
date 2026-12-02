@@ -291,6 +291,7 @@ html {
 }
 
 .zr-messenger-link--whatsapp,
+.zr-redesign-active .zr-messenger-link--whatsapp,
 .zr-messenger-link--telegram,
 .zr-redesign-active .zr-messenger-link--telegram,
 .zr-messenger-link--max,
@@ -300,6 +301,7 @@ html {
     border-radius: var(--zr-radius-chip);
 }
 
+.zr-redesign-active .zr-messenger-link--whatsapp:hover,
 .zr-messenger-link--whatsapp:hover,
 .zr-messenger-link--telegram:hover,
 .zr-messenger-link--max:hover {
