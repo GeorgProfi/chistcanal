@@ -106,6 +106,7 @@ docker compose up --build
 | `index.html` | Посадочная (главная), прайс `#zr-price` |
 | `ustranit-zasor/index.html` | Зеркало главной для старых URL |
 | `prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/` | Страница гидропромывки |
+| `site/catalog.json` + `tools/build_catalog.py` | Каталог разделов и посадочных под запросы |
 | `site/templates/assets/` | CSS, JS, изображения |
 | `site/templates/fragments/` | Фрагменты (прайс, мессенджеры в шапке) |
 | `tools/` | Скрипты правок HTML (после скачивания с оригинала) |

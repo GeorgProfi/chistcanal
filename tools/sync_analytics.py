@@ -8,10 +8,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 FRAG = (ROOT / "site/templates/fragments/analytics-head.html").read_text(encoding="utf-8").rstrip() + "\n"
 
-PAGES = [
-    ROOT / "index.html",
-    ROOT / "prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/index.html",
-]
+
+def page_paths() -> list[Path]:
+    skip = {ROOT / "ustranit-zasor/index.html"}
+    return sorted(p for p in ROOT.rglob("index.html") if p not in skip)
+
+
+PAGES = page_paths()
 
 ANALYTICS_RE = re.compile(r"<script>\s*var _mtm[\s\S]*?<!-- calltouch -->\s*", re.MULTILINE)
 

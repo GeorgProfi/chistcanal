@@ -12,10 +12,13 @@ PRICE_NOTE = (
     "Точную стоимость назовём после диагностики."
 )
 
-PAGES = [
-    ROOT / "index.html",
-    ROOT / "prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/index.html",
-]
+
+def page_paths() -> list[Path]:
+    skip = {ROOT / "ustranit-zasor/index.html"}
+    return sorted(p for p in ROOT.rglob("index.html") if p not in skip)
+
+
+PAGES = page_paths()
 
 BOARD_RE = re.compile(
     r"<!-- zr-price-board -->[\s\S]*?<!-- /zr-price-board -->",

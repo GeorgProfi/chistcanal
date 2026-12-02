@@ -9,10 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 SNIPPET = (ROOT / "site/templates/fragments/price-board.html").read_text(encoding="utf-8").strip()
 BLOCK = f"<!-- zr-price-board -->\n{SNIPPET}\n<!-- /zr-price-board -->"
 
-PAGES = [
-    ROOT / "index.html",
-    ROOT / "prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/index.html",
-]
+
+def page_paths() -> list[Path]:
+    skip = {ROOT / "ustranit-zasor/index.html"}
+    return sorted(p for p in ROOT.rglob("index.html") if p not in skip)
+
+
+PAGES = page_paths()
 
 BOARD_RE = re.compile(r"\n?<!-- zr-price-board -->[\s\S]*?<!-- /zr-price-board -->\n?")
 OVERVIEW_RE = re.compile(

@@ -11,6 +11,7 @@ LEGACY = ROOT / "ustranit-zasor/index.html"
 
 
 def to_legacy(html: str) -> str:
+    html = html.replace('"/site/', '"../site/').replace("'/site/", "'../site/")
     return html.replace('"site/', '"../site/').replace("'site/", "'../site/")
 
 

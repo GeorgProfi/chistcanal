@@ -6,8 +6,93 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://zasor43.ru/ceny/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/raboty/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/ustranenie-zasorov/zasor-unitaza/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/ustranenie-zasorov/zasor-rakoviny/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/ustranenie-zasorov/zasor-vanny/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/ustranenie-zasorov/zasor-stoyaka/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/ustranenie-zasorov/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://zasor43.ru/prochistka-kanalizaczii/gidrodinamicheskaya-prochistka/</loc>
     <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/prochistka-kanalizaczii/mekhanicheskaya-prochistka/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/prochistka-kanalizaczii/v-chastnom-dome/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/prochistka-kanalizaczii/naruzhnaya-kanalizaciya/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/prochistka-kanalizaczii/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/uslugi/teleinspekcziya-trub/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/uslugi/razmorozka-kanalizacii/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/uslugi/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/organizaciyam/kafe-i-restorany/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/organizaciyam/tszh-i-uk/</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://zasor43.ru/organizaciyam/</loc>
+    <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
 </urlset>

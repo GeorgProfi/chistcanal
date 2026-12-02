@@ -3323,6 +3323,73 @@ html {
     28% { transform: rotate(-9deg) scale(1.04); }
 }
 
+.zr-catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+.zr-catalog-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px 24px;
+    border-radius: 14px;
+    background: var(--zr-surface, #fff);
+    border: 1px solid rgba(31, 31, 34, 0.08);
+    box-shadow: 0 8px 28px rgba(20, 20, 22, 0.06);
+}
+
+.zr-catalog-card h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+}
+
+.zr-catalog-card h3 a {
+    color: var(--zr-navy);
+    text-decoration: none;
+}
+
+.zr-catalog-card h3 a:hover {
+    color: var(--zr-red, #ef3124);
+}
+
+.zr-catalog-card p {
+    margin: 0;
+    flex: 1;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: rgba(31, 31, 34, 0.78);
+}
+
+.zr-catalog-card__more {
+    font-weight: 600;
+    color: var(--zr-red, #ef3124);
+    text-decoration: none;
+}
+
+.zr-catalog-card__more:hover {
+    text-decoration: underline;
+}
+
+.zr-inner-hero--compact {
+    min-height: 0;
+    padding: 48px 0 40px;
+}
+
+.zr-inner-hero--compact .zr-inner-hero__content {
+    position: relative;
+    padding: 0;
+}
+
+.zr-catalog-note {
+    margin: 0 auto 48px;
+    max-width: 720px;
+    padding: 0 20px;
+    font-size: 0.95rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
     .zr-mobile-cta a[href^="tel:"]::before,
     .zr-mobile-cta a[href^="tel:"]::after { animation: none !important; opacity: 0; }
