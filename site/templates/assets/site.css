@@ -3360,16 +3360,25 @@ html {
 .zr-comparison__frame {
     --split: 50%;
     position: relative;
-    flex: 1 1 auto;
+    flex: none;
     width: 100%;
-    min-height: 0;
-    aspect-ratio: 4 / 3;
+    height: 0;
+    padding-bottom: 75%;
     overflow: hidden;
     border-radius: 14px;
     background: #e8eaed;
     isolation: isolate;
     transform: translateZ(0);
     box-shadow: 0 10px 28px -22px rgba(20, 20, 22, 0.35);
+}
+
+/* Перебиваем .zr-redesign-active img { height: auto } — иначе Safari рвёт наложение */
+.zr-comparison__frame > img.zr-comparison__after,
+.zr-comparison__frame .zr-comparison__before img {
+    max-width: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 /* Два файла-пополам: одинаковый кадр; стык — right на «до», left на «после» */
@@ -3380,9 +3389,6 @@ html {
     bottom: 0;
     left: 0;
     z-index: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     object-position: left center;
     display: block;
 }
@@ -3406,9 +3412,6 @@ html {
     right: 0;
     bottom: 0;
     left: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
     object-position: right center;
     display: block;
 }
@@ -3469,8 +3472,11 @@ html {
 }
 
 .zr-comparison__handle svg {
+    display: block;
     width: 26px;
     height: 26px;
+    max-width: 26px;
+    max-height: 26px;
 }
 
 .zr-comparison__range {
@@ -3486,8 +3492,36 @@ html {
     opacity: 0;
     cursor: ew-resize;
     touch-action: none;
+    background: transparent;
     -webkit-appearance: none;
     appearance: none;
+}
+
+.zr-comparison__range::-webkit-slider-runnable-track {
+    background: transparent;
+    border: 0;
+}
+
+.zr-comparison__range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 48px;
+    height: 48px;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+}
+
+.zr-comparison__range::-moz-range-track {
+    background: transparent;
+    border: 0;
+}
+
+.zr-comparison__range::-moz-range-thumb {
+    width: 48px;
+    height: 48px;
+    background: transparent;
+    border: 0;
 }
 
 .zr-comparison__range:focus-visible {
