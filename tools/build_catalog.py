@@ -14,6 +14,7 @@ CATALOG_PATH = ROOT / "site/catalog.json"
 DOMAIN = "https://zasor43.ru"
 
 FRAG_ANALYTICS = (ROOT / "site/templates/fragments/analytics-head.html").read_text(encoding="utf-8").rstrip()
+FRAG_FAVICON = (ROOT / "site/templates/fragments/favicon-head.html").read_text(encoding="utf-8").rstrip()
 FRAG_PRICE = (ROOT / "site/templates/fragments/price-board.html").read_text(encoding="utf-8").strip()
 FRAG_MESSENGERS = (ROOT / "site/templates/fragments/header-messengers.html").read_text(encoding="utf-8").rstrip()
 
@@ -265,13 +266,11 @@ def render_page(
     if ap == "/":
         css = "/site/templates/assets/site.css"
         js = "/site/templates/assets/site.js"
-        fav = "/site/templates/assets/images/favicon-32.png"
         logo = "/site/templates/assets/images/zasor-logo.png"
         price_link = "/#zr-price"
     else:
         css = f"{ap}site/templates/assets/site.css"
         js = f"{ap}site/templates/assets/site.js"
-        fav = f"{ap}site/templates/assets/images/favicon-32.png"
         logo = f"{ap}site/templates/assets/images/zasor-logo.png"
         price_link = "/#zr-price"
 
@@ -282,7 +281,9 @@ def render_page(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>{title_seo} — Чистка канализации</title><meta name="description" content="{description}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="generator" content="Zasor CMS"><link rel="canonical" href="{site_url(canonical_path)}"><link rel="icon" type="image/png" sizes="32x32" href="{fav}"><link rel="stylesheet" href="{css}">{FRAG_ANALYTICS}
+    <title>{title_seo} — Чистка канализации</title><meta name="description" content="{description}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="generator" content="Zasor CMS">
+    {FRAG_FAVICON}
+    <link rel="canonical" href="{site_url(canonical_path)}"><link rel="stylesheet" href="{css}">{FRAG_ANALYTICS}
 <!-- calltouch -->
 </head>
 <body class="zr-redesign-active zr-redesign-inner">
