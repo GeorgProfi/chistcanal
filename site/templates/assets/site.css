@@ -3362,11 +3362,13 @@ html {
     position: relative;
     flex: 1 1 auto;
     width: 100%;
+    min-height: 0;
     aspect-ratio: 4 / 3;
     overflow: hidden;
     border-radius: 14px;
     background: #e8eaed;
     isolation: isolate;
+    transform: translateZ(0);
     box-shadow: 0 10px 28px -22px rgba(20, 20, 22, 0.35);
 }
 
@@ -3389,21 +3391,23 @@ html {
     position: absolute;
     z-index: 1;
     top: 0;
-    left: 0;
+    right: 0;
     bottom: 0;
-    width: var(--split);
-    max-width: 100%;
+    left: 0;
     overflow: hidden;
     pointer-events: none;
+    -webkit-clip-path: inset(0 calc(100% - var(--split)) 0 0);
+    clip-path: inset(0 calc(100% - var(--split)) 0 0);
 }
 
 .zr-comparison__before img {
     position: absolute;
     top: 0;
+    right: 0;
+    bottom: 0;
     left: 0;
+    width: 100%;
     height: 100%;
-    width: var(--zr-comp-width, 100%);
-    max-width: none;
     object-fit: cover;
     object-position: right center;
     display: block;
@@ -3471,14 +3475,19 @@ html {
 
 .zr-comparison__range {
     position: absolute;
-    inset: 0;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
     z-index: 4;
     width: 100%;
     height: 100%;
     margin: 0;
     opacity: 0;
     cursor: ew-resize;
-    touch-action: pan-y;
+    touch-action: none;
+    -webkit-appearance: none;
+    appearance: none;
 }
 
 .zr-comparison__range:focus-visible {
