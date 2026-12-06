@@ -384,32 +384,26 @@ def patch_chrome(html: str, current_path: str, rel_dir: str) -> str:
     return html
 
 
-def home_catalog_section(sections: list[dict]) -> str:
-    hub_links: list[tuple[str, str, str]] = []
-    for s in sections:
-        slug = s["slug"]
-        intro = s.get("hub_intro") or s.get("title", "")
-        hub_links.append((f"/{slug}/", s["title"], intro[:120] + ("…" if len(intro) > 120 else "")))
-    return f"""<!-- zr-catalog-home -->
-<section class="zr-section zr-section--tint" id="zr-catalog">
-    <div class="zr-container">
-        <div class="zr-section-head">
-            <h2>Каталог услуг</h2>
-            <p>Все направления по запросам клиентов: от засора в раковине до обслуживания организаций.</p>
-        </div>
-        <div class="zr-catalog-grid">
-{chr(10).join(
-    f'''            <article class="zr-catalog-card">
-                <h3><a href="{h}">{t}</a></h3>
-                <p>{d}</p>
-                <a class="zr-catalog-card__more" href="{h}">Смотреть раздел</a>
-            </article>'''
-    for h, t, d in hub_links
-)}
-        </div>
-    </div>
-</section>
-<!-- /zr-catalog-home -->"""
+HOME_BEFORE_AFTER = (
+    ROOT / "site/templates/fragments/before-after-home.html"
+).read_text(encoding="utf-8").strip()
+
+
+def sync_home_feature_block(html: str) -> str:
+    html = re.sub(
+        r"\n?<!-- zr-catalog-home -->[\s\S]*?<!-- /zr-catalog-home -->\n?",
+        "\n",
+        html,
+    )
+    html = re.sub(
+        r"\n?<!-- zr-before-after-home -->[\s\S]*?<!-- /zr-before-after-home -->\n?",
+        "\n",
+        html,
+    )
+    marker = "<!-- /zr-price-board -->"
+    if "<!-- zr-before-after-home -->" not in html and marker in html:
+        html = html.replace(marker, marker + "\n" + HOME_BEFORE_AFTER, 1)
+    return html
 
 
 def write_sitemap(urls: list[PageRef]) -> None:
@@ -504,19 +498,9 @@ def main() -> None:
         print(sec_dir / "index.html")
         refs.append(PageRef(sec_path, section["title"], "hub", 0.85))
 
-    # Home page: nav, footer, catalog block
+    # Home page: nav, footer, before/after block
     index = ROOT / "index.html"
-    html = index.read_text(encoding="utf-8")
-    html = patch_chrome(html, "/", "")
-    catalog = home_catalog_section(sections)
-    html = re.sub(
-        r"\n?<!-- zr-catalog-home -->[\s\S]*?<!-- /zr-catalog-home -->\n?",
-        "\n",
-        html,
-    )
-    marker = "<!-- /zr-price-board -->"
-    if marker in html and "<!-- zr-catalog-home -->" not in html:
-        html = html.replace(marker, marker + "\n" + catalog, 1)
+    html = sync_home_feature_block(patch_chrome(index.read_text(encoding="utf-8"), "/", ""))
     index.write_text(html, encoding="utf-8")
     print("index.html")
 

@@ -97,6 +97,31 @@
         });
     });
 
+    document.querySelectorAll('.zr-comparison__range').forEach(function (range) {
+        var frame = range.closest('.zr-comparison__frame');
+        if (!frame) return;
+        var fitLayer = function () {
+            var w = frame.clientWidth;
+            if (w > 0) {
+                frame.style.setProperty('--zr-comp-width', w + 'px');
+            }
+        };
+        var apply = function () {
+            frame.style.setProperty('--split', range.value + '%');
+        };
+        apply();
+        fitLayer();
+        range.addEventListener('input', apply);
+        if (typeof ResizeObserver !== 'undefined') {
+            new ResizeObserver(fitLayer).observe(frame);
+        } else {
+            window.addEventListener('resize', fitLayer);
+        }
+        frame.querySelectorAll('.zr-comparison__before img, .zr-comparison__after').forEach(function (img) {
+            img.addEventListener('load', fitLayer);
+        });
+    });
+
     document.querySelectorAll('[data-zr-carousel]').forEach(function (carousel) {
         var track = carousel.querySelector('[data-zr-carousel-track]');
         var previous = carousel.querySelector('[data-zr-carousel-prev]');
