@@ -9,60 +9,64 @@
             <figure class="zr-comparison" role="listitem">
                 <div class="zr-comparison__frame">
                     <img class="zr-comparison__after" src="/site/templates/assets/images/comparison/comparison-sink-after.webp" width="384" height="384" loading="lazy" decoding="async" alt="Кухонная мойка после прочистки">
-                    <div class="zr-comparison__before">
+                    <div class="zr-comparison__before" aria-hidden="true">
                         <img src="/site/templates/assets/images/comparison/comparison-sink-before.webp" width="384" height="384" loading="lazy" decoding="async" alt="">
-                        <span class="zr-comparison__handle" aria-hidden="true">
-                            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m10 7-6 7 6 7m8-14 6 7-6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </span>
                     </div>
+                    <span class="zr-comparison__line" aria-hidden="true"></span>
+                    <span class="zr-comparison__handle" aria-hidden="true">
+                        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m10 7-6 7 6 7m8-14 6 7-6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
                     <span class="zr-comparison__tag zr-comparison__tag--before">ДО</span>
                     <span class="zr-comparison__tag zr-comparison__tag--after">ПОСЛЕ</span>
-                    <input class="zr-comparison__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Сравнить до и после: кухонная мойка" oninput="var b=this.parentElement.querySelector('.zr-comparison__before');if(b)b.style.width=this.value+'%'" onchange="var b=this.parentElement.querySelector('.zr-comparison__before');if(b)b.style.width=this.value+'%'">
+                    <input class="zr-comparison__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Сравнить до и после: кухонная мойка">
                 </div>
                 <figcaption>Кухонная мойка</figcaption>
             </figure>
             <figure class="zr-comparison" role="listitem">
                 <div class="zr-comparison__frame">
                     <img class="zr-comparison__after" src="/site/templates/assets/images/comparison/comparison-shower-after.webp" width="384" height="288" loading="lazy" decoding="async" alt="Душевая после прочистки">
-                    <div class="zr-comparison__before">
+                    <div class="zr-comparison__before" aria-hidden="true">
                         <img src="/site/templates/assets/images/comparison/comparison-shower-before.webp" width="384" height="288" loading="lazy" decoding="async" alt="">
-                        <span class="zr-comparison__handle" aria-hidden="true">
-                            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m10 7-6 7 6 7m8-14 6 7-6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </span>
                     </div>
+                    <span class="zr-comparison__line" aria-hidden="true"></span>
+                    <span class="zr-comparison__handle" aria-hidden="true">
+                        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m10 7-6 7 6 7m8-14 6 7-6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
                     <span class="zr-comparison__tag zr-comparison__tag--before">ДО</span>
                     <span class="zr-comparison__tag zr-comparison__tag--after">ПОСЛЕ</span>
-                    <input class="zr-comparison__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Сравнить до и после: душевая" oninput="var b=this.parentElement.querySelector('.zr-comparison__before');if(b)b.style.width=this.value+'%'" onchange="var b=this.parentElement.querySelector('.zr-comparison__before');if(b)b.style.width=this.value+'%'">
+                    <input class="zr-comparison__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Сравнить до и после: душевая">
                 </div>
                 <figcaption>Душевая</figcaption>
             </figure>
             <figure class="zr-comparison" role="listitem">
                 <div class="zr-comparison__frame">
                     <img class="zr-comparison__after" src="/site/templates/assets/images/comparison/comparison-toilet-after.webp" width="512" height="512" loading="lazy" decoding="async" alt="Унитаз после прочистки">
-                    <div class="zr-comparison__before">
+                    <div class="zr-comparison__before" aria-hidden="true">
                         <img src="/site/templates/assets/images/comparison/comparison-toilet-before.webp" width="512" height="512" loading="lazy" decoding="async" alt="">
-                        <span class="zr-comparison__handle" aria-hidden="true">
-                            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m10 7-6 7 6 7m8-14 6 7-6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </span>
                     </div>
+                    <span class="zr-comparison__line" aria-hidden="true"></span>
+                    <span class="zr-comparison__handle" aria-hidden="true">
+                        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m10 7-6 7 6 7m8-14 6 7-6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
                     <span class="zr-comparison__tag zr-comparison__tag--before">ДО</span>
                     <span class="zr-comparison__tag zr-comparison__tag--after">ПОСЛЕ</span>
-                    <input class="zr-comparison__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Сравнить до и после: унитаз" oninput="var b=this.parentElement.querySelector('.zr-comparison__before');if(b)b.style.width=this.value+'%'" onchange="var b=this.parentElement.querySelector('.zr-comparison__before');if(b)b.style.width=this.value+'%'">
+                    <input class="zr-comparison__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Сравнить до и после: унитаз">
                 </div>
                 <figcaption>Унитаз</figcaption>
             </figure>
             <figure class="zr-comparison" role="listitem">
                 <div class="zr-comparison__frame">
                     <img class="zr-comparison__after" src="/site/templates/assets/images/comparison/comparison-pipe-after.webp" width="384" height="288" loading="lazy" decoding="async" alt="Труба после прочистки">
-                    <div class="zr-comparison__before">
+                    <div class="zr-comparison__before" aria-hidden="true">
                         <img src="/site/templates/assets/images/comparison/comparison-pipe-before.webp" width="384" height="288" loading="lazy" decoding="async" alt="">
-                        <span class="zr-comparison__handle" aria-hidden="true">
-                            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m10 7-6 7 6 7m8-14 6 7-6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                        </span>
                     </div>
+                    <span class="zr-comparison__line" aria-hidden="true"></span>
+                    <span class="zr-comparison__handle" aria-hidden="true">
+                        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="m10 7-6 7 6 7m8-14 6 7-6 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
                     <span class="zr-comparison__tag zr-comparison__tag--before">ДО</span>
                     <span class="zr-comparison__tag zr-comparison__tag--after">ПОСЛЕ</span>
-                    <input class="zr-comparison__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Сравнить до и после: канализационная труба" oninput="var b=this.parentElement.querySelector('.zr-comparison__before');if(b)b.style.width=this.value+'%'" onchange="var b=this.parentElement.querySelector('.zr-comparison__before');if(b)b.style.width=this.value+'%'">
+                    <input class="zr-comparison__range" type="range" min="0" max="100" value="50" step="0.1" aria-label="Сравнить до и после: канализационная труба">
                 </div>
                 <figcaption>Канализационная труба</figcaption>
             </figure>

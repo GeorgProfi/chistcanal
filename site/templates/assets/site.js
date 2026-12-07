@@ -98,10 +98,10 @@
     });
 
     document.querySelectorAll('.zr-comparison__range').forEach(function (range) {
-        var before = range.parentElement && range.parentElement.querySelector('.zr-comparison__before');
-        if (!before) return;
+        var frame = range.closest('.zr-comparison__frame');
+        if (!frame) return;
         var apply = function () {
-            before.style.width = range.value + '%';
+            frame.style.setProperty('--split', range.value + '%');
         };
         apply();
         range.addEventListener('input', apply);
