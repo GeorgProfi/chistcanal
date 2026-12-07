@@ -98,16 +98,14 @@
     });
 
     document.querySelectorAll('.zr-comparison__range').forEach(function (range) {
-        var frame = range.closest('.zr-comparison__frame');
-        if (!frame) return;
+        var before = range.parentElement && range.parentElement.querySelector('.zr-comparison__before');
+        if (!before) return;
         var apply = function () {
-            frame.style.setProperty('--split', range.value + '%');
+            before.style.width = range.value + '%';
         };
         apply();
         range.addEventListener('input', apply);
         range.addEventListener('change', apply);
-        window.addEventListener('orientationchange', apply);
-        window.addEventListener('pageshow', apply);
     });
 
     document.querySelectorAll('[data-zr-carousel]').forEach(function (carousel) {
