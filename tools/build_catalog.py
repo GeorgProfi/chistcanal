@@ -281,7 +281,7 @@ def render_page(
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-    <title>{title_seo} — Чистка канализации</title><meta name="description" content="{description}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="generator" content="Zasor CMS">
+    <title>{title_seo} — Чистка канализации</title><meta name="description" content="{description}"><meta name="robots" content="index,follow,max-image-preview:large"><meta name="generator" content="Zasor CMS"><meta name="google-site-verification" content="7elOa5ObDg5lgVAe8vP-k9jeK2rYvsiFrU2-_v1nsHc">
     {FRAG_FAVICON}
     <link rel="canonical" href="{site_url(canonical_path)}"><link rel="stylesheet" href="{css}">{FRAG_ANALYTICS}
 <!-- calltouch -->
